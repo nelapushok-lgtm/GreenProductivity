@@ -1,0 +1,34 @@
+﻿<Application x:Class="GreenProductivity.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!-- Оборачиваем всё в ResourceDictionary -->
+        <ResourceDictionary>
+
+            <!-- 1. ЗДЕСЬ ПОДКЛЮЧАЕМ СЛОВАРЬ ЯЗЫКОВ -->
+            <ResourceDictionary.MergedDictionaries>
+                <!-- По умолчанию ставим русский -->
+                <ResourceDictionary Source="Resources/Lang.ru.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- 2. ЦВЕТОВАЯ ПАЛИТРА -->
+            <!-- основной фон приложения -->
+            <SolidColorBrush x:Key="BgGreen" Color="#6A7B53"/>
+
+            <!-- цвет бумаги для блокнота и карточек -->
+            <SolidColorBrush x:Key="PaperColor" Color="#F4F1EA"/>
+
+            <!-- цвет для текста -->
+            <SolidColorBrush x:Key="TextColor" Color="#2C3E24"/>
+
+            <!-- акцентный цвет  -->
+            <SolidColorBrush x:Key="AccentColor" Color="#9AAE76"/>
+
+            <!-- 3. ШРИФТ -->
+            <!-- ВАЖНО: Здесь нужно указать точное имя твоего файла шрифта -->
+            <FontFamily x:Key="MainFont">pack://application:,,,/GreenProductivity;component/Resources/Comfortaa.ttf#Comfortaa</FontFamily>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

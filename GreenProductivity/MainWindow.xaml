@@ -1,0 +1,10 @@
+﻿<Window x:Class="GreenProductivity.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Green Productivity" Height="700" Width="450"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgGreen}">
+
+    <!-- Это контейнер, куда мы будем загружать экраны -->
+    <ContentControl x:Name="MainContent" />
+</Window>

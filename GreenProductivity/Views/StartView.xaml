@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="GreenProductivity.Views.StartView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgGreen}"
+             FontFamily="{StaticResource MainFont}">
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+            <!-- Заголовок -->
+            <TextBlock Text="Green Productivity" 
+                       FontSize="42" 
+                       FontWeight="Bold" 
+                       Foreground="{StaticResource PaperColor}" 
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20">
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="Black" Opacity="0.2" BlurRadius="10" ShadowDepth="3"/>
+                </TextBlock.Effect>
+            </TextBlock>
+
+            <!-- Картинка блокнота -->
+            <Image Source="/Resources/notebook.png" Width="280" Height="280" Margin="0,0,0,30">
+                <Image.Effect>
+                    <DropShadowEffect Color="Black" Opacity="0.15" BlurRadius="20" ShadowDepth="8"/>
+                </Image.Effect>
+            </Image>
+
+            <!-- Кнопка Старт -->
+            <Button Content="{DynamicResource StartBtn}" 
+                    Width="220" Height="60"
+                    FontSize="22" FontWeight="Bold"
+                    Foreground="{StaticResource TextColor}"
+                    Background="{StaticResource PaperColor}"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="StartButton_Click">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="20"/>
+                    </Style>
+                </Button.Resources>
+                <Button.Effect>
+                    <DropShadowEffect Color="Black" Opacity="0.2" BlurRadius="10" ShadowDepth="4"/>
+                </Button.Effect>
+            </Button>
+
+            <!-- ВЫБОР ЯЗЫКА -->
+            <ComboBox x:Name="LanguageComboBox" 
+                      Width="150" 
+                      Margin="0,20,0,0" 
+                      SelectionChanged="LanguageComboBox_SelectionChanged" 
+                      Background="{StaticResource PaperColor}"
+                      BorderThickness="0"
+                      Padding="5">
+                <ComboBoxItem Content="Русский" IsSelected="True"/>
+                <ComboBoxItem Content="English"/>
+            </ComboBox>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

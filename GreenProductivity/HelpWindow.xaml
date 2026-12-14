@@ -1,0 +1,34 @@
+﻿<Window x:Class="GreenProductivity.Views.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Справка" Height="450" Width="400"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgGreen}"
+        FontFamily="{StaticResource MainFont}"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Border Background="{StaticResource PaperColor}" CornerRadius="20" Padding="20">
+            <StackPanel>
+                <TextBlock Text="О программе" FontSize="24" FontWeight="Bold" Foreground="{StaticResource TextColor}" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Green Productivity v1.0" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextColor}" Margin="0,0,0,5"/>
+                <TextBlock Text="Приложение для планирования и учета ежедневных задач." TextWrapping="Wrap" Foreground="Gray" Margin="0,0,0,20"/>
+
+                <TextBlock Text="Как пользоваться:" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextColor}" Margin="0,0,0,5"/>
+                <TextBlock Text="1. Выберите дату и категорию.&#10;2. Введите задачу и нажмите Enter или плюс.&#10;3. Отмечайте выполненные задачи галочкой.&#10;4. Нажмите 'Завершить день' для сохранения." TextWrapping="Wrap" Foreground="Gray" Margin="0,0,0,20"/>
+
+                <TextBlock Text="Автор:" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextColor}" Margin="0,0,0,5"/>
+                <TextBlock Text="Студентка группы 10701324&#10;Сидорейко Полина Олеговна" TextWrapping="Wrap" Foreground="Gray" Margin="0,0,0,20"/>
+
+                <Button Content="Закрыть" Width="120" Height="40" HorizontalAlignment="Center" Background="{StaticResource AccentColor}" Foreground="White" BorderThickness="0" Click="Close_Click">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="10"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

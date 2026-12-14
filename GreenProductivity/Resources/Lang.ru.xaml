@@ -1,0 +1,13 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="StartBtn">НАЧАТЬ</sys:String>
+    <sys:String x:Key="Date">Дата</sys:String>
+    <sys:String x:Key="Progress">Прогресс</sys:String>
+    <sys:String x:Key="Placeholder">Напишите задачу...</sys:String>
+    <sys:String x:Key="Finish">ЗАВЕРШИТЬ ДЕНЬ</sys:String>
+    <sys:String x:Key="CatWork">Работа</sys:String>
+    <sys:String x:Key="CatFamily">Семья</sys:String>
+    <sys:String x:Key="CatHealth">Здоровье</sys:String>
+    <sys:String x:Key="CatBeauty">Красота</sys:String>
+</ResourceDictionary>

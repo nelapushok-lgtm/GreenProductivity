@@ -1,0 +1,14 @@
+﻿version: '3.8'
+
+services:
+  # Описываем наш сервис (наше приложение)
+  green-productivity:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: green-productivity:latest
+    container_name: green-productivity-container
+    # Для десктопного WPF-приложения порты не нужны, 
+    # но для демонстрации понимания Docker Compose оставим комментарий.
+    # ports:
+    #   - "8080:80"

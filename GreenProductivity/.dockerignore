@@ -1,0 +1,16 @@
+﻿# Папки с результатами сборки (их не нужно копировать в контейнер)
+bin/
+obj/
+
+# Временные файлы Visual Studio
+.vs/
+*.user
+*.suo
+
+# Файлы Git
+.git/
+.gitignore
+
+# Сам Dockerfile и compose-файл (чтобы не дублировать их внутри образа)
+Dockerfile
+docker-compose.yml

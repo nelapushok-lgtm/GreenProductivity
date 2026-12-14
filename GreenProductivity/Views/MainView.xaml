@@ -1,0 +1,161 @@
+﻿<UserControl x:Class="GreenProductivity.Views.MainView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgGreen}"
+             FontFamily="{StaticResource MainFont}">
+
+    <Grid Margin="20">
+        <!-- Строго 6 строк, чтобы ничего не наложилось -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- 0: Виджеты (Дата, Прогресс) -->
+            <RowDefinition Height="Auto"/>
+            <!-- 1: Добавление (Категория) -->
+            <RowDefinition Height="Auto"/>
+            <!-- 2: Добавление (Ввод) -->
+            <RowDefinition Height="Auto"/>
+            <!-- 3: Фильтр -->
+            <RowDefinition Height="*"/>
+            <!-- 4: Список задач -->
+            <RowDefinition Height="Auto"/>
+            <!-- 5: Кнопка Финиш -->
+        </Grid.RowDefinitions>
+
+        <!-- ВЕРХНИЕ ВИДЖЕТЫ -->
+        <Grid Grid.Row="0" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Виджет с датой -->
+            <Border Grid.Column="0" Background="{StaticResource PaperColor}" CornerRadius="20" Padding="10">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Date}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource TextColor}" HorizontalAlignment="Center"/>
+                    <DatePicker x:Name="TaskDatePicker" SelectedDate="{Binding SelectedDate}" Margin="0,10" BorderThickness="0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Виджет прогресса + Справка -->
+            <Border Grid.Column="1" Background="{StaticResource PaperColor}" CornerRadius="20" Padding="15" Margin="15,0,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Progress}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource TextColor}" HorizontalAlignment="Center"/>
+                        <ProgressBar Value="{Binding ProgressValue, Mode=OneWay}" Height="12" Margin="0,8" Background="#D3D3D3" Foreground="{StaticResource AccentColor}"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="1" Content="?" Width="25" Height="25" Background="{StaticResource AccentColor}" Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Click="HelpButton_Click" VerticalAlignment="Top" Margin="5,0,0,0">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="12.5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ВЫБОР КАТЕГОРИИ ДЛЯ ДОБАВЛЕНИЯ -->
+        <ComboBox x:Name="CategoryComboBox" Grid.Row="1" Margin="0,0,0,10" Padding="10" Background="{StaticResource PaperColor}" BorderThickness="0">
+            <ComboBoxItem IsSelected="True" Content="Работа"/>
+            <ComboBoxItem Content="Семья"/>
+            <ComboBoxItem Content="Здоровье"/>
+            <ComboBoxItem Content="Красота"/>
+        </ComboBox>
+
+        <!-- ПОЛЕ ВВОДА ЗАДАЧИ -->
+        <Grid Grid.Row="2" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{StaticResource PaperColor}" CornerRadius="20" Padding="15,0" Margin="0,0,10,0">
+                <TextBox x:Name="TaskInput" 
+                         Text="Напишите задачу..." 
+                         KeyDown="TaskInput_KeyDown"
+                         GotFocus="TaskInput_GotFocus"
+                         LostFocus="TaskInput_LostFocus"
+                         Background="Transparent" BorderThickness="0" Foreground="#999" FontSize="16" VerticalAlignment="Center"/>
+            </Border>
+
+            <Button Grid.Column="1" Content="+" Width="50" Height="50" Background="{StaticResource AccentColor}" Foreground="White" FontSize="24" FontWeight="Bold" BorderThickness="0" Click="AddTask_Click">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="25"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </Grid>
+
+        <!-- ФИЛЬТР (То, что мы чиним) -->
+        <ComboBox Grid.Row="3" 
+                  SelectedValue="{Binding SelectedFilter, UpdateSourceTrigger=PropertyChanged}" 
+                  SelectedValuePath="Content"
+                  Margin="0,0,0,10" Padding="10" Background="{StaticResource PaperColor}" BorderThickness="0">
+            <ComboBoxItem Content="Все"/>
+            <ComboBoxItem Content="Работа"/>
+            <ComboBoxItem Content="Семья"/>
+            <ComboBoxItem Content="Здоровье"/>
+            <ComboBoxItem Content="Красота"/>
+        </ComboBox>
+
+        <!-- СПИСОК ЗАДАЧ -->
+        <Border Grid.Row="4" Background="{StaticResource PaperColor}" CornerRadius="20" Padding="20" Margin="0,0,0,15">
+            <ListBox x:Name="TasksListBox" ItemsSource="{Binding FilteredTasks}" Background="Transparent" BorderThickness="0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,5" Padding="10" Background="#E8E5DE" CornerRadius="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <CheckBox Grid.Column="0" IsChecked="{Binding IsCompleted, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" Margin="0,0,10,0" Cursor="Hand"/>
+
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="16" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{StaticResource TextColor}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                                                        <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                                        <Setter Property="Foreground" Value="Gray"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Category}" FontSize="12" Foreground="Gray" Margin="0,0,10,0"/>
+                                        <TextBlock Text="{Binding TaskDate, StringFormat='{}{0:dd.MM.yyyy}'}" FontSize="12" Foreground="Gray"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <Button Grid.Column="2" Content="✖" CommandParameter="{Binding}" Click="DeleteTask_Click" Background="Transparent" BorderThickness="0" Foreground="#A34A4A" FontWeight="Bold" FontSize="16" Cursor="Hand" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <!-- КНОПКА ФИНИШ (Строка 5) -->
+        <Button Grid.Row="5" Content="ЗАВЕРШИТЬ ДЕНЬ" HorizontalAlignment="Center" Padding="40,12" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextColor}" Background="{StaticResource PaperColor}" BorderThickness="0" Cursor="Hand" Click="FinishDay_Click">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="15"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+    </Grid>
+</UserControl>
